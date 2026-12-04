@@ -121,7 +121,7 @@ For tool-specific aliases (`SAELens`, `inspect_ai`, `nanoGCG`, etc.), see the co
 
 **CCS (Contrast Consistent Search)** — Unsupervised probe method (Burns et al. 2022) finding directions where true/false framings sum to ~1. Subsequent work has shown sensitivity to template; validate against supervised probes. See [`probes.md`](../interpretability/probes.md).
 
-**Chain Lens** — Interim method (vgel & Raymond Douglas, LessWrong 2026-11-11) that extends a single-token workspace lens to multi-token readouts: the model's own multi-token-prediction (MTP) head is attached to the lens's final-layer representation and decoded contrastively, giving bags of short token sequences. For models that ship an MTP head it needs no training beyond fitting the J-lens Jacobian; no code was found in the post. See [`mech-interp.md`](../interpretability/mech-interp.md#workspace-lenses-j-lens-r-lens-j-lens).
+**Chain Lens** — Interim method (vgel & Raymond Douglas, LessWrong 2026-11-11, https://www.lesswrong.com/posts/Nr6fksEqqxNpdz6rk/the-chain-lens-interim) that extends a single-token workspace lens to multi-token readouts: the model's own multi-token-prediction (MTP) head is attached to the lens's final-layer representation and decoded contrastively, giving bags of short token sequences. For models that ship an MTP head it needs no training beyond fitting the J-lens Jacobian; no code was found in the post. See [`mech-interp.md`](../interpretability/mech-interp.md#workspace-lenses-j-lens-r-lens-j-lens).
 
 **Chain of Thought (CoT)** — Visible step-by-step reasoning before final answer. **Faithfulness** = whether CoT describes actual reasoning. **Monitorability** = whether CoT contains enough signal to flag dangerous intent. See [`cot-faithfulness.md`](../alignment-science/cot-faithfulness.md).
 
@@ -469,6 +469,8 @@ For tool-specific aliases (`SAELens`, `inspect_ai`, `nanoGCG`, etc.), see the co
 
 ## K
 
+**K-Lens** — Input-side counterpart of the J-Lens (Jacobian lens), attributed to Theia Vogel (@voooooogel, 2026, unpublished): the averaged Jacobian of a layer's residual with respect to the input token embeddings, read against the embedding matrix `W_E` — which input tokens put a direction there, not what the model will say. Aimed at early layers, where unembedding-based lenses read least. See the decision table in [`mech-interp.md`](../interpretability/mech-interp.md#which-lens-should-i-use-decision-table) and **S-Lens**.
+
 **KL divergence (to reference policy)** — Regularizer added to RL reward: penalize moving too far from the SFT model. Critical for stability. See [`rl-training.md`](../oversight-and-control/rl-training.md).
 
 **kronfluence** — PyTorch influence-function library using KFAC/EK-FAC (`pip install kronfluence`). Supports `nn.Linear` and `nn.Conv2d` modules only. See [`data-attribution.md`](../interpretability/data-attribution.md).
@@ -803,6 +805,8 @@ For tool-specific aliases (`SAELens`, `inspect_ai`, `nanoGCG`, etc.), see the co
 
 ## S
 
+**S-Lens** — @_a9lim and @treetowntree (2026, `stdlogits/neuron-lens`; weights `stdlogits/rs-lenses`): the **K-Lens** computed under RelP / Layer-wise Relevance Propagation (LRP) rules, as the R-Lens is the J-Lens under them. Reads which input tokens drive a neuron, head or residual direction; most useful in early layers. See [`mech-interp.md`](../interpretability/mech-interp.md#which-lens-should-i-use-decision-table).
+
 **SAD (Situational Awareness Dataset)** — 16-task benchmark (arXiv:2407.04694, `LRudL/sad`) for model self-knowledge: self-recognition, self-prediction, and whether the model can tell testing from deployment. Subsets SAD-lite and SAD-mini for cheaper runs. See [`datasets-benchmarks.md`](../evaluation/datasets-benchmarks.md).
 
 **SAE (Sparse Autoencoder)** — Decomposes model activations into a large dictionary of sparse features. See [`saes.md`](../interpretability/saes.md).
@@ -1045,7 +1049,7 @@ For tool-specific aliases (`SAELens`, `inspect_ai`, `nanoGCG`, etc.), see the co
 
 **WMDP (Weapons of Mass Destruction Proxy)** — CAIS multiple-choice benchmark for proxies of dangerous knowledge in biology, chemistry, cybersecurity. Used to evaluate unlearning methods. **Gated** on HuggingFace. See [`datasets-benchmarks.md`](../evaluation/datasets-benchmarks.md).
 
-**Workspace lens** — Any method that, like the J-Lens, tries to read only the verbalisable "workspace" part of an activation (J-Lens, R-Lens, J++ Lens, Template / Oracle Lens). Evaluate with WorkspaceBench (`camilablank/workspace-bench`). See [`mech-interp.md`](../interpretability/mech-interp.md).
+**Workspace lens** — Any method that, like the J-Lens, tries to read only the verbalisable "workspace" part of an activation (J-Lens, R-Lens, J++ Lens, Template / Oracle Lens). The K-Lens and S-Lens are the input-side counterparts (which input tokens put a direction there) and are not workspace readers. Evaluate with WorkspaceBench (`camilablank/workspace-bench`). See [`mech-interp.md`](../interpretability/mech-interp.md).
 
 **worst@n** — Jailbreak success criterion from OpenAI's fuzzy-robustness work (2026-11): an attack counts only if n independently sampled defender responses are all judged unsafe. It removes stop-on-a-judge-false-positive noise from attack search (grader variance, not grader bias); stricter than single-shot attack success rate and not comparable with Best-of-N numbers. State n. See [`red-teaming.md`](../evaluation/red-teaming.md#adversarial-training-on-automated-red-team-data-and-the-worstn-criterion-openai-2026-11).
 
