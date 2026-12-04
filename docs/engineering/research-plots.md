@@ -158,8 +158,8 @@ A newer family of lenses reads a model's *internal, unspoken* representations
 rather than its next-token guess. **Which lens to pick, how to load or fit one,
 and the pitfalls are in
 [Workspace lenses](../interpretability/mech-interp.md#workspace-lenses-j-lens-r-lens-j-lens)
-(decision table: logit lens / tuned lens / J / R / J++ / Template / Oracle
-lens); this section is the plotting recipe and a short summary.**
+(decision table: logit lens / tuned lens / J / R / J++ / input-side K / S /
+Template / Oracle lens); this section is the plotting recipe and a short summary.**
 
 **J-lens / J-space** (Anthropic, [*Verbalizable Representations Form a Global
 Workspace in Language Models*](https://transformer-circuits.pub/2026/workspace/),
